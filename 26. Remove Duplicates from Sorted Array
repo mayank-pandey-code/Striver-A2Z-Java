@@ -1,0 +1,33 @@
+// BRUTE FORCE APPROACH
+
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        Set<Integer>set = new LinkedHashSet<>();
+        for(int i = 0 ; i<nums.length ; i++){
+            set.add(nums[i]);
+        }
+        int index = 0;
+        for(int num:set){
+            nums[index] = num;
+            index++;
+        }
+         return set.size();
+    }
+   
+}
+.....................................................................................................................................................................
+// OPTIMAL APPROACH 
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        int i = 0;
+
+        for(int j = 1; j < nums.length; j++) {
+            if(nums[j] != nums[i]) {
+                i++;
+                nums[i] = nums[j];
+            }
+        }
+
+        return i + 1;
+    }
+}
